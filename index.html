@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 6: A Visit to a School (Full Images Content)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --orange: #f57c00;
+            --green: #388e3c;
+            --blue: #1976d2;
+            --bg: #fff8e1;
+            --white: #ffffff;
+            --text: #37474f;
+        }
+
+        * { box-sizing: border-box; }
+        body { font-family: 'Nunito', sans-serif; background: var(--bg); margin: 0; color: var(--text); padding-bottom: 60px; }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--orange), #ffb74d);
+            padding: 15px 20px; color: white; display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100;
+        }
+        h1 { margin: 0; font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+        
+        /* MUSIC BUTTON */
+        .music-btn {
+            width: 40px; height: 40px; border-radius: 50%; border: 2px solid white;
+            background: rgba(255,255,255,0.2); color: white; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; font-size: 20px;
+            transition: 0.3s;
+        }
+        .music-btn.playing { background: white; color: var(--orange); animation: rotate 3s linear infinite; }
+        @keyframes rotate { 100% { transform: rotate(360deg); } }
+
+        /* TABS NAVIGATION */
+        .tabs-container {
+            background: white; padding: 10px 20px 0; border-bottom: 3px solid var(--orange);
+            overflow-x: auto; white-space: nowrap; position: sticky; top: 70px; z-index: 90;
+        }
+        .tab-btn {
+            padding: 12px 20px; border: none; background: #f5f5f5; border-radius: 10px 10px 0 0;
+            font-weight: 700; color: #757575; cursor: pointer; margin-right: 5px; font-size: 15px; transition: 0.2s;
+        }
+        .tab-btn.active { background: var(--orange); color: white; transform: translateY(-2px); }
+        .tab-btn:hover:not(.active) { background: #eee; }
+
+        /* CONTENT AREA */
+        .main-content { max-width: 1000px; margin: 20px auto; padding: 0 15px; }
+        .tab-pane { display: none; animation: fadeIn 0.4s; }
+        .tab-pane.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* CARD STYLES */
+        .card {
+            background: var(--white); border-radius: 15px; padding: 25px; margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-left: 5px solid var(--orange); position: relative;
+        }
+        .card h2 { margin-top: 0; color: var(--orange); font-size: 18px; border-bottom: 1px dashed #ddd; padding-bottom: 10px; margin-bottom: 15px; }
+        .card-badge {
+            position: absolute; top: 15px; right: 15px; background: #e3f2fd; color: var(--blue);
+            padding: 5px 10px; border-radius: 15px; font-size: 12px; font-weight: bold;
+        }
+
+        /* DIALOGUE & READING */
+        .text-box { background: #fafafa; padding: 15px; border-radius: 10px; max-height: 400px; overflow-y: auto; line-height: 1.6; }
+        .line { margin-bottom: 12px; }
+        .speaker { color: var(--blue); font-weight: 800; margin-right: 5px; }
+        .vi-sub { display: block; font-size: 14px; color: #666; font-style: italic; margin-top: 3px; border-left: 2px solid #ccc; padding-left: 8px; display: none;}
+        .vi-sub.show { display: block; animation: slideIn 0.3s; }
+        @keyframes slideIn { from {opacity: 0; transform: translateX(-5px);} to {opacity: 1; transform: translateX(0);} }
+        
+        .btn-trans {
+            background: var(--green); color: white; border: none; padding: 6px 12px; border-radius: 20px;
+            font-size: 12px; font-weight: bold; cursor: pointer; float: right; margin-top: -40px;
+        }
+
+        /* QUIZ & EXERCISES */
+        .quiz-item { margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .question { font-weight: 700; margin-bottom: 10px; font-size: 16px; }
+        .options-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+        .opt-btn {
+            text-align: left; padding: 10px 15px; background: white; border: 2px solid #eee; border-radius: 8px;
+            cursor: pointer; transition: 0.2s; font-family: inherit; font-size: 15px;
+        }
+        .opt-btn:hover { background: #fff3e0; border-color: var(--orange); }
+        .opt-btn.correct { background: #e8f5e9; border-color: var(--green); color: #2e7d32; font-weight: bold; }
+        .opt-btn.correct::after { content: " ✓"; }
+        .opt-btn.wrong { background: #ffebee; border-color: #d32f2f; color: #c62828; opacity: 0.7; }
+        
+        /* EXPLANATION */
+        .explain-box {
+            margin-top: 10px; padding: 10px; background: #e1f5fe; border-radius: 8px;
+            color: #0277bd; font-size: 14px; display: none;
+        }
+
+        /* FILL IN BLANKS & DROPDOWN */
+        .fill-text { line-height: 2; font-size: 16px; }
+        .blank-select {
+            border: none; border-bottom: 2px solid var(--orange); background: transparent;
+            font-weight: bold; color: var(--orange); padding: 0 5px; cursor: pointer; font-size: 16px;
+        }
+        .blank-select.correct { color: var(--green); border-bottom-color: var(--green); pointer-events: none; }
+        .blank-select.wrong { color: #d32f2f; }
+
+        /* MATCHING GAME */
+        .match-container { display: flex; gap: 20px; flex-wrap: wrap; }
+        .match-col { flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 150px; }
+        .match-card {
+            background: white; border: 2px solid #cfd8dc; padding: 15px; text-align: center;
+            border-radius: 10px; cursor: pointer; font-weight: bold; color: #546e7a; transition: 0.2s;
+        }
+        .match-card.selected { background: #e3f2fd; border-color: var(--blue); color: var(--blue); transform: scale(1.02); }
+        .match-card.matched { background: #c8e6c9; border-color: var(--green); color: #2e7d32; opacity: 0.6; pointer-events: none; }
+
+        @media (max-width: 768px) {
+            .tabs-container { top: 60px; }
+            .opt-btn { font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🏫 Unit 6 Full Game</h1>
+        <div class="music-btn" onclick="toggleMusic()">🎵</div>
+    </header>
+    <audio id="bg-music" loop src="https://www.bensound.com/bensound-music/bensound-sunny.mp3"></audio>
+
+    <div class="tabs-container">
+        <button class="tab-btn active" onclick="showTab('tab1')">1. Getting Started</button>
+        <button class="tab-btn" onclick="showTab('tab2')">2. Vocabulary</button>
+        <button class="tab-btn" onclick="showTab('tab3')">3. Grammar</button>
+        <button class="tab-btn" onclick="showTab('tab4')">4. Reading</button>
+        <button class="tab-btn" onclick="showTab('tab5')">5. Review (Looking Back)</button>
+    </div>
+
+    <div class="main-content">
+
+        <div id="tab1" class="tab-pane active">
+            <div class="card">
+                <h2>📖 Listen and Read: A visit to Binh Minh School</h2>
+                <button class="btn-trans" onclick="toggleTrans('dialogue')">🇻🇳 Dịch / 🇬🇧 Ẩn</button>
+                <div class="text-box" id="dialogue-content"></div>
+            </div>
+
+            <div class="card">
+                <span class="card-badge">Task 2</span>
+                <h2>❓ Read the conversation again and answer</h2>
+                <div id="quiz-gs"></div>
+            </div>
+
+            <div class="card">
+                <span class="card-badge">Task 4</span>
+                <h2>✍️ Fill in the blanks (Điền từ vào chỗ trống)</h2>
+                <div class="fill-text" id="fill-gs"></div>
+            </div>
+        </div>
+
+        <div id="tab2" class="tab-pane">
+            <div class="card">
+                <span class="card-badge">Task 1</span>
+                <h2>🔗 Match words (Nối từ cột A với cột B)</h2>
+                <p>Chọn 1 ô màu xám bên trái, sau đó chọn 1 ô bên phải để ghép cặp.</p>
+                <div class="match-container">
+                    <div class="match-col" id="col-a-vocab"></div>
+                    <div class="match-col" id="col-b-vocab"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-badge">Task 2</span>
+                <h2>✍️ Use the phrases above to complete sentences</h2>
+                <div class="fill-text" id="fill-vocab"></div>
+            </div>
+        </div>
+
+        <div id="tab3" class="tab-pane">
+            <div class="card">
+                <span class="card-badge">Rule</span>
+                <h2>📌 Prepositions of Time & Place (Giới từ)</h2>
+                <div style="background: #e8f5e9; padding: 10px; border-radius: 8px; font-size: 14px;">
+                    <ul>
+                        <li><b>AT:</b> Giờ (at 6 o'clock), Địa điểm cụ thể (at school, at home).</li>
+                        <li><b>IN:</b> Tháng/Năm (in May, in 2020), Bên trong (in the classroom), Buổi (in the morning).</li>
+                        <li><b>ON:</b> Ngày (on Monday), Bề mặt/Tầng (on the wall, on the 2nd floor).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-badge">Task 1 & 3</span>
+                <h2>🕒 Prepositions of Time & Place</h2>
+                <div id="quiz-grammar"></div>
+            </div>
+
+            <div class="card">
+                <span class="card-badge">Task 5</span>
+                <h2>📝 Complete the passage about Tom's family</h2>
+                <div class="fill-text" id="fill-grammar-passage"></div>
+            </div>
+        </div>
+
+        <div id="tab4" class="tab-pane">
+            <div class="card">
+                <h2>🏫 Reading: Quoc Hoc - Hue</h2>
+                <button class="btn-trans" onclick="toggleTrans('reading')">🇻🇳 Dịch / 🇬🇧 Ẩn</button>
+                <div class="text-box" id="reading-content"></div>
+            </div>
+
+            <div class="card">
+                <span class="card-badge">Questions</span>
+                <h2>❓ Read the passage and answer</h2>
+                <div id="quiz-reading"></div>
+            </div>
+        </div>
+
+        <div id="tab5" class="tab-pane">
+            <div class="card">
+                <span class="card-badge">Vocab</span>
+                <h2>🔍 Match definitions (Nối định nghĩa)</h2>
+                <div class="match-container">
+                    <div class="match-col" id="col-a-review"></div>
+                    <div class="match-col" id="col-b-review"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-badge">Grammar</span>
+                <h2>✍️ Fill in prepositions (Looking Back)</h2>
+                <div id="quiz-review-grammar"></div>
+            </div>
+
+            <div class="card">
+                <span class="card-badge">Passage</span>
+                <h2>📝 Complete the passage about Tom</h2>
+                <div class="fill-text" id="fill-review-passage"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        /* --- DỮ LIỆU TỪ 7 ẢNH (DATA SOURCE) --- */
+
+        // 1. DIALOGUE (Getting Started)
+        const dialogueData = [
+            { s: "Phong", e: "What are you doing, Mi?", v: "Bạn đang làm gì vậy Mi?" },
+            { s: "Mi", e: "I'm preparing to visit Binh Minh Lower Secondary School.", v: "Mình đang chuẩn bị đi thăm trường THCS Bình Minh." },
+            { s: "Phong", e: "Sounds great! I think that's one of the best schools in my neighbourhood. Who is going with you and when?", v: "Nghe tuyệt đấy! Mình nghĩ đó là một trong những trường tốt nhất khu mình. Ai đi cùng bạn và khi nào?" },
+            { s: "Mi", e: "My teacher and my classmates. We're going in the afternoon.", v: "Giáo viên và các bạn cùng lớp. Chúng mình đi vào buổi chiều." },
+            { s: "Phong", e: "I see. What will you do there?", v: "Mình hiểu rồi. Các bạn sẽ làm gì ở đó?" },
+            { s: "Mi", e: "Well, I think we'll visit the school library, the computer room, and the gym. We'll meet the students and share ideas for a project in our English class.", v: "À, mình nghĩ chúng mình sẽ thăm thư viện, phòng máy tính, và nhà thể chất. Chúng mình sẽ gặp học sinh và chia sẻ ý tưởng cho dự án tiếng Anh." },
+            { s: "Phong", e: "That's interesting. What else will you do there?", v: "Thú vị thật. Bạn còn làm gì khác nữa không?" },
+            { s: "Mi", e: "We'll meet the members of their Go Green Club and take photos of the school.", v: "Chúng mình sẽ gặp thành viên CLB Sống Xanh và chụp ảnh trường." },
+            { s: "Phong", e: "Fantastic! So don't forget to take your camera.", v: "Tuyệt vời! Vậy đừng quên mang máy ảnh nhé." },
+            { s: "Mi", e: "I almost forgot. Thanks for reminding me.", v: "Mình suýt quên. Cảm ơn đã nhắc mình." }
+        ];
+
+        // 2. GETTING STARTED QUIZ
+        const quizGsData = [
+            { q: "1. What are they talking about?", opts: ["A. A visit to a computer room.", "B. A visit to a school.", "C. A visit to a school library."], ans: 1, expl: "Đáp án B. Mi nói: 'I'm preparing to visit Binh Minh Lower Secondary School'." },
+            { q: "2. Who is going to visit the school?", opts: ["A. Mi and her teacher.", "B. Mi and her classmates.", "C. Mi, her teacher and her classmates."], ans: 2, expl: "Đáp án C. Mi nói: 'My teacher and my classmates'." },
+            { q: "3. Where is the school?", opts: ["A. In the city.", "B. In the countryside.", "C. In Phong's neighbourhood."], ans: 2, expl: "Đáp án C. Phong nói: '...best schools in my neighbourhood'." },
+            { q: "4. When are they going?", opts: ["A. In the morning.", "B. In the afternoon.", "C. At noon."], ans: 1, expl: "Đáp án B. Mi nói: 'We're going in the afternoon'." }
+        ];
+
+        // 3. GETTING STARTED FILL BLANKS
+        const fillGsData = [
+            { t: "1. The school [BLANK] is very small, so not many children can play in it.", a: "playground", expl: "Sân chơi (playground) nhỏ nên ít trẻ em chơi được." },
+            { t: "2. We learn how to use the Internet in the [BLANK] twice a week.", a: "computer room", expl: "Học Internet trong phòng máy tính (computer room)." },
+            { t: "3. They have school meetings in the [BLANK] when it rains.", a: "gym", expl: "Họp trong nhà thể chất (gym) khi trời mưa." },
+            { t: "4. There are a lot of books, magazines, and newspapers in the [BLANK].", a: "school library", expl: "Sách báo ở trong thư viện (school library)." },
+            { t: "5. Our class usually waters the vegetables in the [BLANK] on Friday afternoons.", a: "school garden", expl: "Tưới rau ở vườn trường (school garden)." }
+        ];
+        const gsOptions = ["playground", "computer room", "gym", "school library", "school garden"];
+
+        // 4. VOCAB MATCHING (A Closer Look 1)
+        const vocabMatchData = [
+            { id: 1, a: "entrance", b: "examination" },
+            { id: 2, a: "school", b: "facilities" },
+            { id: 3, a: "outdoor", b: "activities" },
+            { id: 4, a: "midterm", b: "test" },
+            { id: 5, a: "gifted", b: "students" }
+        ];
+
+        // 5. VOCAB FILL (A Closer Look 1)
+        const fillVocabData = [
+            { t: "1. Binh Minh Lower Secondary School is for [BLANK] in the city.", a: "gifted students", expl: "Trường dành cho học sinh năng khiếu (gifted students)." },
+            { t: "2. Our [BLANK] usually covers the first three units.", a: "midterm test", expl: "Bài kiểm tra giữa kỳ (midterm test) gồm 3 bài đầu." },
+            { t: "3. Students in my school take part in many [BLANK] during the school year.", a: "outdoor activities", expl: "Tham gia hoạt động ngoài trời (outdoor activities)." },
+            { t: "4. Our school has a lot of modern [BLANK].", a: "school facilities", expl: "Trường có nhiều cơ sở vật chất (school facilities) hiện đại." },
+            { t: "5. In order to study at Quoc Hoc - Hue, you have to pass an [BLANK].", a: "entrance examination", expl: "Phải vượt qua kỳ thi đầu vào (entrance examination)." }
+        ];
+        const vocabOptions = ["gifted students", "midterm test", "outdoor activities", "school facilities", "entrance examination"];
+
+        // 6. GRAMMAR QUIZ (A Closer Look 2)
+        const quizGrammarData = [
+            { q: "1. In England, schools usually start ____ 9 a.m.", opts: ["at", "in", "on"], ans: 0, expl: "Giờ cụ thể (9 a.m) dùng AT." },
+            { q: "2. They built our school a long time ago, maybe ____ 1990.", opts: ["at", "in", "on"], ans: 1, expl: "Năm (1990) dùng IN." },
+            { q: "3. The school year usually begins ____ September 5th.", opts: ["at", "in", "on"], ans: 2, expl: "Ngày (Sept 5th) dùng ON." },
+            { q: "4. The children like playing badminton ____ their break time.", opts: ["at", "in", "on"], ans: 0, expl: "Tại giờ ra chơi dùng AT break time." },
+            { q: "5. Her classroom is ____ the third floor.", opts: ["at", "in", "on"], ans: 2, expl: "Trên tầng (floor) dùng ON." },
+            { q: "6. Look! The students are playing football ____ the classroom.", opts: ["at", "in", "on"], ans: 1, expl: "Trong phòng (classroom) dùng IN." },
+            { q: "7. My little sister usually has lunch ____ school.", opts: ["at", "in", "on"], ans: 0, expl: "Tại trường (địa điểm chung) dùng AT school." },
+            { q: "8. The most beautiful posters are ____ the wall.", opts: ["at", "in", "on"], ans: 2, expl: "Trên tường dùng ON the wall." }
+        ];
+
+        // 7. GRAMMAR PASSAGE (Tom's Mother)
+        const grammarPassageData = [
+            { t: "Tom's mother is at home, but she is not (1)[BLANK] the kitchen.", a: "in", expl: "Trong phòng bếp -> IN" },
+            { t: "She usually waters the vegetables in the garden (2)[BLANK] the morning.", a: "in", expl: "Buổi sáng -> IN" },
+            { t: "Tom's father is (3)[BLANK] work, but he isn't in his office...", a: "at", expl: "Tại nơi làm việc -> AT work" },
+            { t: "He is (4)[BLANK] a travel agent's, looking at holiday brochures.", a: "at", expl: "Tại đại lý du lịch -> AT" },
+            { t: "Tom... has nothing to do but lying (5)[BLANK] the sofa...", a: "on", expl: "Nằm trên ghế sofa -> ON" },
+            { t: "...and looking at the posters (6)[BLANK] the wall.", a: "on", expl: "Trên tường -> ON" }
+        ];
+
+        // 8. READING PASSAGE (Quoc Hoc Hue)
+        const readingText = [
+            { e: "Quoc Hoc - Hue is one of the oldest schools in Viet Nam. It is on the bank of the Huong River, in Hue. It was founded in 1896.", v: "Quốc Học Huế là một trong những trường lâu đời nhất VN. Nó nằm bên bờ sông Hương, ở Huế, thành lập năm 1896." },
+            { e: "It used to be a school for children from rich and royal families. Well-known people such as Ho Chi Minh, Vo Nguyen Giap, Xuan Dieu studied there.", v: "Trước đây trường dành cho con nhà giàu và hoàng tộc. Những người nổi tiếng như Hồ Chí Minh, Võ Nguyên Giáp, Xuân Diệu từng học ở đây." },
+            { e: "Nowadays, the school is for gifted students. They are intelligent and study hard. They have to pass an entrance exam to enter the school.", v: "Ngày nay trường dành cho học sinh năng khiếu. Họ thông minh và chăm chỉ. Họ phải qua kỳ thi đầu vào." },
+            { e: "The school has over 50 classrooms with TVs, projectors, and computers. It also has a swimming pool, a library, two English labs, four computer rooms, and many other modern facilities.", v: "Trường có hơn 50 phòng học với TV, máy chiếu. Có hồ bơi, thư viện, 2 phòng lab tiếng Anh, 4 phòng máy tính và nhiều tiện nghi hiện đại." },
+            { e: "The school is one of the largest and most beautiful schools in Viet Nam.", v: "Đây là một trong những ngôi trường lớn và đẹp nhất VN." }
+        ];
+
+        // 9. READING QUESTIONS
+        const quizReadingData = [
+            { q: "1. Where is Quoc Hoc - Hue?", opts: ["A. In Ha Noi.", "B. On the bank of Huong River.", "C. In Ho Chi Minh City."], ans: 1, expl: "Bài đọc: 'It is on the bank of the Huong River'." },
+            { q: "2. Who were some of the well-known students?", opts: ["A. Only royal families.", "B. Ho Chi Minh, Vo Nguyen Giap.", "C. Foreign students."], ans: 1, expl: "Bài đọc liệt kê: Ho Chi Minh, Vo Nguyen Giap..." },
+            { q: "3. What are the students like?", opts: ["A. Intelligent and study hard.", "B. Lazy.", "C. Rich only."], ans: 0, expl: "Bài đọc: 'They are intelligent and study hard'." },
+            { q: "4. How many English labs does it have?", opts: ["A. One.", "B. Two.", "C. Three."], ans: 1, expl: "Bài đọc: '...two English labs...'." }
+        ];
+
+        // 10. REVIEW VOCAB MATCH (Looking Back)
+        const reviewMatchData = [
+            { id: 1, a: "known by many people", b: "famous / well-known" },
+            { id: 2, a: "buildings, equipment at school", b: "school facilities" },
+            { id: 3, a: "an exam to enter a school", b: "entrance examination" },
+            { id: 4, a: "intelligent / talented students", b: "gifted students" },
+            { id: 5, a: "extra activities at school", b: "outdoor activities" }
+        ];
+
+        // 11. REVIEW GRAMMAR (Looking Back)
+        const quizReviewGrammar = [
+            { q: "1. The members of the club clean the school playground ____ Saturday mornings.", opts: ["at", "in", "on"], ans: 2, expl: "Thứ trong tuần (Saturday) dùng ON." },
+            { q: "2. The students have to sit for the final exam ____ June.", opts: ["at", "in", "on"], ans: 1, expl: "Tháng (June) dùng IN." },
+            { q: "3. Chu Van An Lower Secondary School is one of the most famous schools ____ Ha Noi.", opts: ["at", "in", "on"], ans: 1, expl: "Tại thành phố lớn (Ha Noi) dùng IN." },
+            { q: "4. The school canteen is ____ the second floor.", opts: ["at", "in", "on"], ans: 2, expl: "Trên tầng (2nd floor) dùng ON." },
+            { q: "5. Which subjects do you like to study ____ school?", opts: ["at", "in", "on"], ans: 0, expl: "Tại trường dùng AT school." }
+        ];
+
+        // 12. REVIEW PASSAGE (Tom is a student)
+        const reviewPassageData = [
+            { t: "Tom is a student (1)[BLANK] a private school in the suburbs of Manchester.", a: "at", expl: "Là học sinh tại trường -> AT a school" },
+            { t: "He lives with his parents (2)[BLANK] a small house near his school.", a: "in", expl: "Sống trong nhà -> IN a house" },
+            { t: "He usually studies at school (3)[BLANK] the mornings.", a: "in", expl: "Vào buổi sáng -> IN the mornings" },
+            { t: "(4)[BLANK] Monday and Thursday afternoons, he joins different outdoor activities...", a: "on", expl: "Vào chiều thứ 2 -> ON Monday... afternoons" },
+            { t: "He sings (5)[BLANK] the Little Bees' Club on Tuesdays...", a: "in", expl: "Trong câu lạc bộ -> IN the club" },
+            { t: "He goes to the cinema with his friends (6)[BLANK] the weekend.", a: "at", expl: "Vào cuối tuần -> AT the weekend" }
+        ];
+
+
+        /* --- LOGIC RENDER --- */
+
+        function init() {
+            renderDialogue();
+            renderQuiz('quiz-gs', quizGsData);
+            renderFill('fill-gs', fillGsData, gsOptions);
+            
+            renderMatching('col-a-vocab', 'col-b-vocab', vocabMatchData);
+            renderFill('fill-vocab', fillVocabData, vocabOptions);
+
+            renderQuiz('quiz-grammar', quizGrammarData);
+            renderFill('fill-grammar-passage', grammarPassageData, ["at", "in", "on"]);
+
+            renderReading();
+            renderQuiz('quiz-reading', quizReadingData);
+
+            renderMatching('col-a-review', 'col-b-review', reviewMatchData);
+            renderQuiz('quiz-review-grammar', quizReviewGrammar);
+            renderFill('fill-review-passage', reviewPassageData, ["at", "in", "on"]);
+        }
+
+        // RENDER FUNCTIONS
+        function renderDialogue() {
+            const box = document.getElementById('dialogue-content');
+            dialogueData.forEach(item => {
+                box.innerHTML += `
+                    <div class="line">
+                        <span class="speaker">${item.s}:</span>
+                        <span>${item.e}</span>
+                        <div class="vi-sub">${item.v}</div>
+                    </div>`;
+            });
+        }
+
+        function renderReading() {
+            const box = document.getElementById('reading-content');
+            readingText.forEach(item => {
+                box.innerHTML += `
+                    <div class="line">
+                        <span>${item.e}</span>
+                        <div class="vi-sub">${item.v}</div>
+                    </div>`;
+            });
+        }
+
+        function renderQuiz(id, data) {
+            const container = document.getElementById(id);
+            data.forEach((item, idx) => {
+                const uniqueId = id + idx;
+                let optsHtml = item.opts.map((opt, i) => 
+                    `<button class="opt-btn" onclick="checkMCQ(this, ${i}, ${item.ans}, 'expl-${uniqueId}')">${opt}</button>`
+                ).join('');
+                
+                container.innerHTML += `
+                    <div class="quiz-item">
+                        <div class="question">${item.q}</div>
+                        <div class="options-grid">${optsHtml}</div>
+                        <div id="expl-${uniqueId}" class="explain-box">💡 ${item.expl}</div>
+                    </div>`;
+            });
+        }
+
+        function renderFill(id, data, options) {
+            const container = document.getElementById(id);
+            data.forEach((item, idx) => {
+                const uniqueId = id + idx;
+                // Tạo dropdown
+                let optsHtml = `<select class="blank-select" onchange="checkFill(this, '${item.a}', 'expl-${uniqueId}')">
+                    <option value="">...</option>
+                    ${options.map(o => `<option value="${o}">${o}</option>`).join('')}
+                </select>`;
+                
+                container.innerHTML += `
+                    <div style="margin-bottom:15px;">
+                        ${item.t.replace('[BLANK]', optsHtml)}
+                        <div id="expl-${uniqueId}" class="explain-box">💡 ${item.expl}</div>
+                    </div>`;
+            });
+        }
+
+        function renderMatching(colAId, colBId, data) {
+            const colA = document.getElementById(colAId);
+            const colB = document.getElementById(colBId);
+            
+            // Render Col A (Giữ thứ tự)
+            data.forEach(item => {
+                colA.innerHTML += `<div class="match-card" data-id="${item.id}" data-type="A" onclick="handleMatch(this)">${item.a}</div>`;
+            });
+
+            // Render Col B (Random thứ tự)
+            const shuffledB = [...data].sort(() => Math.random() - 0.5);
+            shuffledB.forEach(item => {
+                colB.innerHTML += `<div class="match-card" data-id="${item.id}" data-type="B" onclick="handleMatch(this)">${item.b}</div>`;
+            });
+        }
+
+        /* --- LOGIC CHECKING --- */
+
+        // MCQ Check
+        function checkMCQ(btn, selected, correct, explId) {
+            const parent = btn.parentElement;
+            const buttons = parent.querySelectorAll('.opt-btn');
+            buttons.forEach(b => b.disabled = true); // Khóa nút
+
+            if (selected === correct) {
+                btn.classList.add('correct');
+                playSound(true);
+            } else {
+                btn.classList.add('wrong');
+                buttons[correct].classList.add('correct');
+                playSound(false);
+            }
+            document.getElementById(explId).style.display = 'block';
+        }
+
+        // Fill Check
+        function checkFill(select, correctAns, explId) {
+            if (select.value === correctAns) {
+                select.classList.add('correct');
+                select.classList.remove('wrong');
+                document.getElementById(explId).style.display = 'block';
+                playSound(true);
+            } else {
+                select.classList.add('wrong');
+                playSound(false);
+            }
+        }
+
+        // Matching Logic
+        let selectedA = null;
+        function handleMatch(card) {
+            if (card.classList.contains('matched')) return;
+
+            if (card.dataset.type === 'A') {
+                if (selectedA) selectedA.classList.remove('selected');
+                selectedA = card;
+                card.classList.add('selected');
+            } else {
+                if (!selectedA) return; // Chưa chọn A thì ko làm gì
+                
+                if (selectedA.dataset.id === card.dataset.id) {
+                    // Đúng
+                    selectedA.classList.add('matched');
+                    card.classList.add('matched');
+                    selectedA.classList.remove('selected');
+                    selectedA = null;
+                    playSound(true);
+                } else {
+                    // Sai
+                    playSound(false);
+                    card.style.borderColor = 'red';
+                    setTimeout(() => card.style.borderColor = '#cfd8dc', 500);
+                }
+            }
+        }
+
+        /* --- UTILS --- */
+        function showTab(id) {
+            document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            event.currentTarget.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleTrans(type) {
+            const container = type === 'dialogue' ? document.getElementById('dialogue-content') : document.getElementById('reading-content');
+            container.querySelectorAll('.vi-sub').forEach(el => el.classList.toggle('show'));
+        }
+
+        // AUDIO
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playSound(isCorrect) {
+            if(audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            if (isCorrect) {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(500, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(1000, audioCtx.currentTime + 0.1);
+            } else {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(200, audioCtx.currentTime);
+                osc.frequency.linearRampToValueAtTime(100, audioCtx.currentTime + 0.2);
+            }
+            
+            osc.start();
+            gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.3);
+            osc.stop(audioCtx.currentTime + 0.3);
+        }
+
+        function toggleMusic() {
+            const bgMusic = document.getElementById('bg-music');
+            const btn = document.querySelector('.music-btn');
+            if (bgMusic.paused) {
+                bgMusic.play();
+                btn.classList.add('playing');
+            } else {
+                bgMusic.pause();
+                btn.classList.remove('playing');
+            }
+        }
+
+        // START
+        init();
+
+    </script>
+</body>
+</html>
